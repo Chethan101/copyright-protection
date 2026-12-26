@@ -69,7 +69,7 @@ To try it, create two accounts. Register a photo with the first one under **Regi
 
 **Settings:** everything works without any configuration. Before putting it online, copy each `.env.example` to `.env` and replace the secret keys, because the default keys are public.
 
-**Blockchain:** this part is optional. Without it, ownership is recorded only in the registry's database. To use it, [Ganache](https://archive.trufflesuite.com/ganache/) must run on port 7545 with the contract deployed, and its address must be in `registry-backend/app/contract_info.json`. The [contract](https://github.com/Chethan101/copyright-protection/blob/38d14f3fb9778c759cd21b4f538ed38260ef9364/backend/contracts/CopyrightRegistry.sol) and the [script that deploys it](https://github.com/Chethan101/copyright-protection/blob/38d14f3fb9778c759cd21b4f538ed38260ef9364/backend/deploy_contract.py) are in the first version of this project.
+**Blockchain:** this part is optional. Without it, ownership is recorded only in the registry's database, and the app says so instead of showing a transaction number. To use it, [Ganache](https://archive.trufflesuite.com/ganache/) must run on port 7545 with the contract deployed, and its address must be in `registry-backend/app/contract_info.json`. The [contract](https://github.com/Chethan101/copyright-protection/blob/38d14f3fb9778c759cd21b4f538ed38260ef9364/backend/contracts/CopyrightRegistry.sol) and the [script that deploys it](https://github.com/Chethan101/copyright-protection/blob/38d14f3fb9778c759cd21b4f538ed38260ef9364/backend/deploy_contract.py) are in the first version of this project.
 
 ## Tests
 
@@ -82,7 +82,7 @@ cd ..\social-backend
 ..\venv\Scripts\python -m pytest -m e2e
 ```
 
-All 179 tests passed in December 2026 (119 for the registry, 57 for the social network and 3 end-to-end). They do not need a blockchain.
+All 181 tests passed in December 2026 (121 for the registry, 57 for the social network and 3 end-to-end). They do not need a blockchain.
 
 ## Limitations
 

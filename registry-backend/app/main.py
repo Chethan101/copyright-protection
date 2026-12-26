@@ -256,9 +256,10 @@ async def register_image(request: Request, file: UploadFile = File(...), current
     if prior is not None:
         _cleanup_query_files(original_path)
         if prior.owner_id == current_user.id:
+            tx_note = f", tx {prior.tx_hash[:18]}..." if prior.tx_hash else ""
             raise HTTPException(status_code=409, detail=(
-                f"You already registered this content (watermark {prior.watermark_id}, "
-                f"tx {prior.tx_hash[:18]}...). It is already protected."
+                f"You already registered this content (watermark {prior.watermark_id}{tx_note}). "
+                "It is already protected."
             ))
         prior_owner = db.query(models.User).filter(models.User.id == prior.owner_id).first()
         raise HTTPException(status_code=409, detail=(
@@ -287,7 +288,9 @@ async def register_image(request: Request, file: UploadFile = File(...), current
         raise HTTPException(status_code=400, detail="Unsupported or corrupt file")
 
     # Try blockchain registration with correct watermark_id
-    tx_hash_hex = f"0x{uuid.uuid4().hex}{uuid.uuid4().hex}"
+    # Stays None unless the chain really confirms a transaction, so the app never shows a
+    # transaction number that does not exist.
+    tx_hash_hex = None
     block_number = 0
     blockchain_registered = False
     if CopyrightRegistry and _ensure_default_account():
@@ -315,7 +318,7 @@ async def register_image(request: Request, file: UploadFile = File(...), current
             # real, persistent chain-connectivity fault go unnoticed for a long time.
             logger.exception("Blockchain registration failed for image_hash=%s; falling back to DB-only", image_hash)
 
-    img_record = models.ImageRecord(owner_id=current_user.id, image_hash=image_hash, watermark_id=watermark_id, tx_hash=tx_hash_hex, watermarked_path=output_filename, original_path=original_filename)
+    img_record = models.ImageRecord(owner_id=current_user.id, image_hash=image_hash, watermark_id=watermark_id, tx_hash=tx_hash_hex or "", watermarked_path=output_filename, original_path=original_filename)
     db.add(img_record)
     try:
         db.commit()
@@ -567,7 +570,7 @@ async def verify_watermark(request: Request, file: UploadFile = File(...), x_reg
             "owner_id": owner_id,
             "owner_name": owner_user.username if owner_user else "Unknown",
             "owner_source": owner_source,
-            "tx_hash": matched_image.tx_hash,
+            "tx_hash": matched_image.tx_hash or None,
             "timestamp": registered_at,
             "confidence": round(confidence, 2),
             "match_method": match_method,
@@ -593,7 +596,7 @@ def get_dashboard(current_user: models.User = Depends(auth.get_current_user), db
             "blocks_verified": blocks_verified
         },
         # preview_token: thumbnails come with the list instead of one token request per asset.
-        "images": [{"id": img.id, "watermark_id": img.watermark_id, "tx_hash": img.tx_hash, "timestamp": utc_iso(img.timestamp),
+        "images": [{"id": img.id, "watermark_id": img.watermark_id, "tx_hash": img.tx_hash or None, "timestamp": utc_iso(img.timestamp),
                     "owner_id": img.owner_id, "preview_token": _download_token(current_user, img.id),
                     "is_video": watermark_engine.is_video_file(img.watermarked_path or "")} for img in images]
     }

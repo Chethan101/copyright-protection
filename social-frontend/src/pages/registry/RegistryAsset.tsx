@@ -169,10 +169,14 @@ export default function RegistryAsset() {
 
                 <div>
                   <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Blockchain Transaction Hash</label>
-                  <div className="flex items-center gap-2 mt-1">
-                    <code className="bg-gray-900/80 px-3 py-2 rounded text-indigo-300 font-mono text-xs flex-1 truncate" title={result.tx_hash}>{result.tx_hash}</code>
-                    <button onClick={() => copyToClipboard(result.tx_hash)} className="p-2 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 cursor-pointer"><Copy className="w-4 h-4" /></button>
-                  </div>
+                  {result.tx_hash ? (
+                    <div className="flex items-center gap-2 mt-1">
+                      <code className="bg-gray-900/80 px-3 py-2 rounded text-indigo-300 font-mono text-xs flex-1 truncate" title={result.tx_hash}>{result.tx_hash}</code>
+                      <button onClick={() => copyToClipboard(result.tx_hash)} className="p-2 bg-gray-800 hover:bg-gray-700 rounded text-gray-400 cursor-pointer"><Copy className="w-4 h-4" /></button>
+                    </div>
+                  ) : (
+                    <p className="text-sm text-gray-400 mt-1">Not recorded on the blockchain, because it was not running. The registration is saved in the registry.</p>
+                  )}
                 </div>
 
                 <div>

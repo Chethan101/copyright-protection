@@ -135,9 +135,13 @@ export default function Dashboard() {
                       <span className="font-mono text-sm bg-gray-800 px-2 py-1 rounded text-teal-400">{img.watermark_id}</span>
                     </td>
                     <td className="py-4">
-                      <a href={`/explorer?tx=${img.tx_hash}`} className="font-mono text-sm text-indigo-400 hover:text-indigo-300">
-                        {img.tx_hash.substring(0, 16)}...
-                      </a>
+                      {img.tx_hash ? (
+                        <a href={`/explorer?tx=${img.tx_hash}`} className="font-mono text-sm text-indigo-400 hover:text-indigo-300">
+                          {img.tx_hash.substring(0, 16)}...
+                        </a>
+                      ) : (
+                        <span className="text-sm text-gray-500">Not on the blockchain</span>
+                      )}
                     </td>
                     <td className="py-4 text-sm text-gray-400">
                       {new Date(img.timestamp).toLocaleDateString()}

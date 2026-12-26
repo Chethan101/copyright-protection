@@ -20,7 +20,7 @@ class ImageRecord(Base):
     owner_id = Column(Integer, ForeignKey("users.id"), nullable=False)
     watermark_id = Column(String, nullable=False, index=True)
     image_hash = Column(String, unique=True, index=True, nullable=False)
-    tx_hash = Column(String, nullable=False)
+    tx_hash = Column(String, nullable=False)  # empty when the blockchain was not running
     timestamp = Column(DateTime, default=datetime.utcnow)
     watermarked_path = Column(String, nullable=False)
     original_path = Column(String, nullable=False)

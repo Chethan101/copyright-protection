@@ -193,7 +193,9 @@ export default function Upload({ onClose }: { onClose: () => void }) {
               )}
               <div style={{ fontSize: 12, color: 'var(--text-muted)', marginTop: 8, wordBreak: 'break-all' }}>
                 <span style={{ color: 'var(--text-muted)' }}>Tx: </span>
-                <span style={{ fontFamily: 'monospace', color: '#818cf8' }}>{blockInfo.tx_id?.substring(0, 32)}...</span>
+                {blockInfo.tx_id
+                  ? <span style={{ fontFamily: 'monospace', color: '#818cf8' }}>{blockInfo.tx_id.substring(0, 32)}...</span>
+                  : <span>not recorded on the blockchain</span>}
               </div>
             </div>
             <button onClick={onClose} style={{ background: 'var(--surface2)', border: '1px solid var(--border)', color: 'var(--text)', padding: '10px 24px', borderRadius: 8, fontWeight: 600, cursor: 'pointer', fontSize: 14 }}>

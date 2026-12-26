@@ -128,13 +128,17 @@ export default function RegistryDashboard({ onNavigate }: { onNavigate: (view: s
                       <span className="font-mono text-sm bg-gray-800 px-2 py-1 rounded text-teal-400">{img.watermark_id}</span>
                     </td>
                     <td className="py-4">
-                      <button
-                        onClick={() => onNavigate('explorer')}
-                        className="font-mono text-sm text-indigo-400 hover:text-indigo-300 cursor-pointer"
-                        title={img.tx_hash}
-                      >
-                        {img.tx_hash.substring(0, 16)}...
-                      </button>
+                      {img.tx_hash ? (
+                        <button
+                          onClick={() => onNavigate('explorer')}
+                          className="font-mono text-sm text-indigo-400 hover:text-indigo-300 cursor-pointer"
+                          title={img.tx_hash}
+                        >
+                          {img.tx_hash.substring(0, 16)}...
+                        </button>
+                      ) : (
+                        <span className="text-sm text-gray-500">Not on the blockchain</span>
+                      )}
                     </td>
                     <td className="py-4 text-sm text-gray-400">
                       <span title={formatIST(img.timestamp)}>{formatDateIST(img.timestamp)}</span>
